@@ -6,6 +6,7 @@ function App() {
   const [isXTurn, setIsXTurn] = useState(true);
 
   const winner = calculateWinner(board);
+  const isDraw = !winner && board.every((cell) => cell !== null);
 
   const handleClick = (index) => {
     if (board[index] || winner) return;
@@ -28,8 +29,10 @@ function App() {
 
       <h2>
         {winner
-          ? `Winner: ${winner}`
-          : `Turn: ${isXTurn ? "X" : "O"}`}
+          ? `🏆 Winner: ${winner}`
+          : isDraw
+          ? "🤝 It's a Draw!"
+          : `👉 Turn: ${isXTurn ? "X" : "O"}`}
       </h2>
 
       <div className="board">
@@ -52,19 +55,19 @@ function App() {
 }
 
 function calculateWinner(board) {
-  const lines = [
-    [0,1,2],
-    [3,4,5],
-    [6,7,8],
-    [0,3,6],
-    [1,4,7],
-    [2,5,8],
-    [0,4,8],
-    [2,4,6]
+  const winningPatterns = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
   ];
 
-  for (let line of lines) {
-    const [a,b,c] = line;
+  for (let pattern of winningPatterns) {
+    const [a, b, c] = pattern;
 
     if (
       board[a] &&
